@@ -1,0 +1,128 @@
+{
+  "id": "gwIntake00000001",
+  "name": "Groundwork 1: website enquiry",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "website-enquiry",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "website-form",
+      "name": "Website form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "website-enquiry"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Map the website form to a Groundwork event. This is the only step that knows the form.\nconst f = $input.first().json.body ?? {};\nconst event = {\n  // The form's own id, so a double click or a resend counts once.\n  id: String(f.submission_id || `n8n-${$execution.id}`),\n  type: 'enquiry.received',\n  occurred_at: new Date().toISOString(),\n  data: {\n    name: f.full_name,\n    email: f.email || null,\n    phone: f.phone || null,\n    state: f.state || null,\n    message: f.message,\n    consent_share: f.share_details === true || f.share_details === 'on',\n  },\n};\nconst body = JSON.stringify(event);\nconst t = Math.floor(Date.now() / 1000);\nreturn [{ json: { t, body, signed: `${t}.${body}` } }];"
+      },
+      "id": "build-event",
+      "name": "Build event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.signed }}",
+        "dataPropertyName": "signature",
+        "secret": "={{ $env.GROUNDWORK_WEBHOOK_SECRET }}",
+        "encoding": "hex"
+      },
+      "id": "sign-it",
+      "name": "Sign it",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.GROUNDWORK_URL }}/hooks/website",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Groundwork-Signature",
+              "value": "=t={{ $json.t }},v1={{ $json.signature }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "send-to-groundwork",
+      "name": "Send to Groundwork",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "Website form": {
+      "main": [
+        [
+          {
+            "node": "Build event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build event": {
+      "main": [
+        [
+          {
+            "node": "Sign it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign it": {
+      "main": [
+        [
+          {
+            "node": "Send to Groundwork",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "gwErrors00000003"
+  },
+  "pinData": {}
+}

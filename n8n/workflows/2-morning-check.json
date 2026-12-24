@@ -1,0 +1,215 @@
+{
+  "id": "gwMorning0000002",
+  "name": "Groundwork 2: morning check",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "weekdays-at-8",
+      "name": "Weekdays at 8",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.GROUNDWORK_URL }}/api/checks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.GROUNDWORK_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "compare-systems",
+      "name": "Compare systems",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.GROUNDWORK_URL }}/api/digest",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.GROUNDWORK_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "get-the-counts",
+      "name": "Get the counts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "// One short message. Counts only: customer details stay in Groundwork.\nconst d = $input.first().json;\nconst check = $('Compare systems').first().json;\nconst names = {\n  check_triage: 'enquiries to sort', merge_contacts: 'possible duplicates', create_invoice: 'invoices to draft',\n  share_with_brand: 'referrals', send_reply: 'replies to send',\n};\nconst lines = [];\nif (d.new_enquiries.length)\n  lines.push('New since yesterday: ' + d.new_enquiries.map((x) => `${x.brand} ${x.n}`).join(', '));\nif (d.waiting_approvals.length)\n  lines.push('Waiting for a decision: ' + d.waiting_approvals.map((x) => `${names[x.kind]} ${x.n}`).join(', '));\nif (d.failed_jobs) lines.push(`Failed and needs a retry: ${d.failed_jobs}`);\nif (check.findings.length) {\n  const left = check.findings.filter((f) => !f.sent_again).length;\n  lines.push(`Records that did not match: ${check.findings.length} (${check.findings.length - left} sent again, ${left} for a person)`);\n}\nreturn [{ json: { quiet: !d.needs_attention && !check.findings.length, text: lines.join('\\n') } }];"
+      },
+      "id": "write-the-message",
+      "name": "Write the message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "quiet",
+              "leftValue": "={{ $json.quiet }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "anything-to-say",
+      "name": "Anything to say",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {}
+      },
+      "id": "post-to-chat",
+      "name": "Post to chat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "Weekdays at 8": {
+      "main": [
+        [
+          {
+            "node": "Compare systems",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare systems": {
+      "main": [
+        [
+          {
+            "node": "Get the counts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the counts": {
+      "main": [
+        [
+          {
+            "node": "Write the message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the message": {
+      "main": [
+        [
+          {
+            "node": "Anything to say",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to say": {
+      "main": [
+        [
+          {
+            "node": "Post to chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "gwErrors00000003",
+    "timezone": "Australia/Melbourne"
+  },
+  "pinData": {}
+}

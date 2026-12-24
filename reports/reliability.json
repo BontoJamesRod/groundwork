@@ -1,0 +1,693 @@
+{
+ "seeds": 30,
+ "webhooks": 6144,
+ "records": 4684,
+ "people": 3000,
+ "faults": {
+  "fail_before": 0.08,
+  "fail_after": 0.05,
+  "rate_limit": 0.05,
+  "repeated": 0.1,
+  "crash": 0.02
+ },
+ "ways": [
+  {
+   "name": "One flow, no retries",
+   "lost": 1557,
+   "duplicates": 175,
+   "wrong_status": 196,
+   "missing_contacts": 697,
+   "faults_hit": {
+    "reply lost (timeout)": 575,
+    "rate limited (429)": 680,
+    "process crash": 139,
+    "server error (503)": 1055
+   },
+   "per_seed": [
+    {
+     "lost": 56,
+     "duplicates": 5,
+     "wrong_status": 11,
+     "missing_contacts": 22
+    },
+    {
+     "lost": 52,
+     "duplicates": 6,
+     "wrong_status": 7,
+     "missing_contacts": 27
+    },
+    {
+     "lost": 47,
+     "duplicates": 9,
+     "wrong_status": 10,
+     "missing_contacts": 18
+    },
+    {
+     "lost": 54,
+     "duplicates": 6,
+     "wrong_status": 7,
+     "missing_contacts": 25
+    },
+    {
+     "lost": 50,
+     "duplicates": 5,
+     "wrong_status": 6,
+     "missing_contacts": 27
+    },
+    {
+     "lost": 52,
+     "duplicates": 3,
+     "wrong_status": 5,
+     "missing_contacts": 28
+    },
+    {
+     "lost": 57,
+     "duplicates": 6,
+     "wrong_status": 3,
+     "missing_contacts": 22
+    },
+    {
+     "lost": 57,
+     "duplicates": 4,
+     "wrong_status": 6,
+     "missing_contacts": 23
+    },
+    {
+     "lost": 43,
+     "duplicates": 4,
+     "wrong_status": 10,
+     "missing_contacts": 15
+    },
+    {
+     "lost": 62,
+     "duplicates": 4,
+     "wrong_status": 7,
+     "missing_contacts": 24
+    },
+    {
+     "lost": 51,
+     "duplicates": 7,
+     "wrong_status": 3,
+     "missing_contacts": 28
+    },
+    {
+     "lost": 54,
+     "duplicates": 9,
+     "wrong_status": 5,
+     "missing_contacts": 25
+    },
+    {
+     "lost": 47,
+     "duplicates": 4,
+     "wrong_status": 3,
+     "missing_contacts": 22
+    },
+    {
+     "lost": 45,
+     "duplicates": 9,
+     "wrong_status": 5,
+     "missing_contacts": 17
+    },
+    {
+     "lost": 58,
+     "duplicates": 8,
+     "wrong_status": 8,
+     "missing_contacts": 23
+    },
+    {
+     "lost": 50,
+     "duplicates": 7,
+     "wrong_status": 7,
+     "missing_contacts": 24
+    },
+    {
+     "lost": 66,
+     "duplicates": 6,
+     "wrong_status": 4,
+     "missing_contacts": 35
+    },
+    {
+     "lost": 43,
+     "duplicates": 3,
+     "wrong_status": 11,
+     "missing_contacts": 19
+    },
+    {
+     "lost": 51,
+     "duplicates": 3,
+     "wrong_status": 7,
+     "missing_contacts": 28
+    },
+    {
+     "lost": 39,
+     "duplicates": 2,
+     "wrong_status": 9,
+     "missing_contacts": 18
+    },
+    {
+     "lost": 66,
+     "duplicates": 5,
+     "wrong_status": 6,
+     "missing_contacts": 24
+    },
+    {
+     "lost": 55,
+     "duplicates": 7,
+     "wrong_status": 4,
+     "missing_contacts": 18
+    },
+    {
+     "lost": 54,
+     "duplicates": 4,
+     "wrong_status": 5,
+     "missing_contacts": 26
+    },
+    {
+     "lost": 60,
+     "duplicates": 9,
+     "wrong_status": 11,
+     "missing_contacts": 21
+    },
+    {
+     "lost": 44,
+     "duplicates": 5,
+     "wrong_status": 6,
+     "missing_contacts": 20
+    },
+    {
+     "lost": 49,
+     "duplicates": 7,
+     "wrong_status": 5,
+     "missing_contacts": 21
+    },
+    {
+     "lost": 56,
+     "duplicates": 5,
+     "wrong_status": 5,
+     "missing_contacts": 30
+    },
+    {
+     "lost": 45,
+     "duplicates": 9,
+     "wrong_status": 7,
+     "missing_contacts": 21
+    },
+    {
+     "lost": 47,
+     "duplicates": 7,
+     "wrong_status": 4,
+     "missing_contacts": 26
+    },
+    {
+     "lost": 47,
+     "duplicates": 7,
+     "wrong_status": 9,
+     "missing_contacts": 20
+    }
+   ]
+  },
+  {
+   "name": "One flow, 3 tries per step",
+   "lost": 121,
+   "duplicates": 607,
+   "wrong_status": 123,
+   "missing_contacts": 62,
+   "faults_hit": {
+    "reply lost (timeout)": 792,
+    "rate limited (429)": 920,
+    "process crash": 139,
+    "server error (503)": 1431
+   },
+   "per_seed": [
+    {
+     "lost": 3,
+     "duplicates": 24,
+     "wrong_status": 6,
+     "missing_contacts": 2
+    },
+    {
+     "lost": 4,
+     "duplicates": 18,
+     "wrong_status": 6,
+     "missing_contacts": 4
+    },
+    {
+     "lost": 3,
+     "duplicates": 17,
+     "wrong_status": 5,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 6,
+     "duplicates": 16,
+     "wrong_status": 6,
+     "missing_contacts": 2
+    },
+    {
+     "lost": 4,
+     "duplicates": 28,
+     "wrong_status": 3,
+     "missing_contacts": 2
+    },
+    {
+     "lost": 4,
+     "duplicates": 20,
+     "wrong_status": 2,
+     "missing_contacts": 3
+    },
+    {
+     "lost": 1,
+     "duplicates": 23,
+     "wrong_status": 4,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 3,
+     "duplicates": 22,
+     "wrong_status": 6,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 3,
+     "duplicates": 20,
+     "wrong_status": 6,
+     "missing_contacts": 3
+    },
+    {
+     "lost": 8,
+     "duplicates": 23,
+     "wrong_status": 3,
+     "missing_contacts": 3
+    },
+    {
+     "lost": 3,
+     "duplicates": 14,
+     "wrong_status": 1,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 2,
+     "duplicates": 26,
+     "wrong_status": 4,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 4,
+     "duplicates": 12,
+     "wrong_status": 2,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 6,
+     "duplicates": 26,
+     "wrong_status": 3,
+     "missing_contacts": 2
+    },
+    {
+     "lost": 3,
+     "duplicates": 27,
+     "wrong_status": 5,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 6,
+     "duplicates": 22,
+     "wrong_status": 6,
+     "missing_contacts": 3
+    },
+    {
+     "lost": 7,
+     "duplicates": 16,
+     "wrong_status": 2,
+     "missing_contacts": 3
+    },
+    {
+     "lost": 4,
+     "duplicates": 14,
+     "wrong_status": 7,
+     "missing_contacts": 2
+    },
+    {
+     "lost": 3,
+     "duplicates": 16,
+     "wrong_status": 5,
+     "missing_contacts": 3
+    },
+    {
+     "lost": 3,
+     "duplicates": 18,
+     "wrong_status": 5,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 5,
+     "duplicates": 26,
+     "wrong_status": 5,
+     "missing_contacts": 3
+    },
+    {
+     "lost": 3,
+     "duplicates": 17,
+     "wrong_status": 2,
+     "missing_contacts": 2
+    },
+    {
+     "lost": 5,
+     "duplicates": 14,
+     "wrong_status": 2,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 4,
+     "duplicates": 17,
+     "wrong_status": 6,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 2,
+     "duplicates": 17,
+     "wrong_status": 2,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 2,
+     "duplicates": 19,
+     "wrong_status": 4,
+     "missing_contacts": 1
+    },
+    {
+     "lost": 4,
+     "duplicates": 24,
+     "wrong_status": 2,
+     "missing_contacts": 3
+    },
+    {
+     "lost": 5,
+     "duplicates": 25,
+     "wrong_status": 3,
+     "missing_contacts": 2
+    },
+    {
+     "lost": 4,
+     "duplicates": 19,
+     "wrong_status": 1,
+     "missing_contacts": 3
+    },
+    {
+     "lost": 7,
+     "duplicates": 27,
+     "wrong_status": 9,
+     "missing_contacts": 5
+    }
+   ]
+  },
+  {
+   "name": "Groundwork",
+   "lost": 1,
+   "duplicates": 0,
+   "wrong_status": 0,
+   "missing_contacts": 0,
+   "dead_jobs": 1,
+   "reconcile_findings": 1,
+   "left_after_retry": 0,
+   "faults_hit": {
+    "process crash": 610,
+    "reply lost (timeout)": 725,
+    "rate limited (429)": 835,
+    "server error (503)": 1324
+   },
+   "per_seed": [
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 0,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 0,
+     "reconcile_findings": 0,
+     "left_after_retry": 0
+    },
+    {
+     "lost": 1,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 1,
+     "reconcile_findings": 1,
+     "left_after_retry": 0
+    }
+   ]
+  }
+ ]
+}

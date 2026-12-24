@@ -1,0 +1,6 @@
+.git
+.venv
+.pgdata
+.env
+**/node_modules
+web/dist*

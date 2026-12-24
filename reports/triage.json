@@ -1,0 +1,59 @@
+{
+ "file": "test.txt",
+ "model": "qwen2.5-coder:3b",
+ "ways": [
+  {
+   "name": "Rules alone",
+   "customers": 51,
+   "right_business": 23,
+   "wrong_business": 3,
+   "to_a_person": 25,
+   "intent_right": 43,
+   "messages": 62,
+   "complaints": 7,
+   "complaints_caught": 1,
+   "genuine": 58,
+   "genuine_binned_as_spam": 0,
+   "urgent": 11,
+   "urgent_caught": 5,
+   "calm": 51,
+   "calm_marked_urgent": 0
+  },
+  {
+   "name": "Model alone",
+   "customers": 51,
+   "right_business": 38,
+   "wrong_business": 13,
+   "to_a_person": 0,
+   "intent_right": 49,
+   "messages": 62,
+   "complaints": 7,
+   "complaints_caught": 5,
+   "genuine": 58,
+   "genuine_binned_as_spam": 0,
+   "urgent": 11,
+   "urgent_caught": 0,
+   "calm": 51,
+   "calm_marked_urgent": 0
+  },
+  {
+   "name": "Together",
+   "customers": 51,
+   "right_business": 16,
+   "wrong_business": 1,
+   "to_a_person": 34,
+   "intent_right": 49,
+   "messages": 62,
+   "complaints": 7,
+   "complaints_caught": 5,
+   "genuine": 58,
+   "genuine_binned_as_spam": 0,
+   "urgent": 11,
+   "urgent_caught": 9,
+   "calm": 51,
+   "calm_marked_urgent": 1
+  }
+ ],
+ "drafts_replaced": 8,
+ "median_seconds": 6.95
+}

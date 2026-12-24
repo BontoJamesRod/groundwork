@@ -1,0 +1,38 @@
+# Postgres, Groundwork in sample mode, and n8n. Everything listens on this machine only.
+#   docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: groundwork
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d groundwork"]
+      interval: 3s
+      retries: 20
+
+  app:
+    build: .
+    command: ["groundwork", "serve", "--host", "0.0.0.0"]
+    environment:
+      DATABASE_URL: postgresql://postgres:local-only@db:5432/groundwork
+      SIMULATE: "1"
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  n8n:
+    image: n8nio/n8n:1.123.112
+    environment:
+      GROUNDWORK_URL: http://app:8000
+      GROUNDWORK_WEBHOOK_SECRET: demo-webhook-secret
+      GROUNDWORK_TOKEN: demo-admin
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}   # a Slack or Teams incoming webhook
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: [n8n:/home/node/.n8n]
+
+volumes:
+  db:
+  n8n:

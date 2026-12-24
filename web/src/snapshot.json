@@ -1,0 +1,1449 @@
+{
+ "me": {
+  "name": "Alex (admin)",
+  "role": "admin",
+  "simulated": true
+ },
+ "overview": {
+  "jobs": {
+   "dead": 1,
+   "done": 30
+  },
+  "brands": [
+   {
+    "brand": "finance",
+    "n": 2
+   },
+   {
+    "brand": "homes",
+    "n": 3
+   },
+   {
+    "brand": "undecided",
+    "n": 2
+   },
+   {
+    "brand": "wealth",
+    "n": 2
+   }
+  ],
+  "last_check": {
+   "id": 1,
+   "started_at": "2026-12-24T21:43:38.360025+08:00",
+   "checked": 15,
+   "found": 1
+  },
+  "waiting_for_you": 12,
+  "impact": {
+   "days": 30,
+   "steps": [
+    {
+     "kind": "hubspot.contact",
+     "label": "Enter or update a contact in the CRM",
+     "minutes_each": 4,
+     "count": 7,
+     "minutes": 28
+    },
+    {
+     "kind": "monday.enquiry",
+     "label": "Read an enquiry, pick the business, create the work item",
+     "minutes_each": 5,
+     "count": 7,
+     "minutes": 35
+    },
+    {
+     "kind": "monday.referral",
+     "label": "Pass an enquiry to a second business",
+     "minutes_each": 5,
+     "count": 0,
+     "minutes": 0
+    },
+    {
+     "kind": "monday.deal",
+     "label": "Update a deal's milestone",
+     "minutes_each": 2,
+     "count": 1,
+     "minutes": 2
+    },
+    {
+     "kind": "xero.invoice",
+     "label": "Raise a draft invoice",
+     "minutes_each": 6,
+     "count": 0,
+     "minutes": 0
+    },
+    {
+     "kind": "mail.reply",
+     "label": "Write a first reply",
+     "minutes_each": 5,
+     "count": 0,
+     "minutes": 0
+    }
+   ],
+   "review_minutes_each": 1,
+   "decisions": 0,
+   "hours_saved": 1.1,
+   "repeat_webhooks_ignored": 3,
+   "seconds_to_board": {
+    "p50": 0.0,
+    "p95": 0.1
+   },
+   "approvals": [
+    {
+     "kind": "check_triage",
+     "approved": 0,
+     "rejected": 0,
+     "pending": 2
+    },
+    {
+     "kind": "create_invoice",
+     "approved": 0,
+     "rejected": 0,
+     "pending": 1
+    },
+    {
+     "kind": "merge_contacts",
+     "approved": 0,
+     "rejected": 0,
+     "pending": 1
+    },
+    {
+     "kind": "send_reply",
+     "approved": 0,
+     "rejected": 0,
+     "pending": 7
+    },
+    {
+     "kind": "share_with_brand",
+     "approved": 0,
+     "rejected": 0,
+     "pending": 1
+    }
+   ]
+  }
+ },
+ "enquiries": [
+  {
+   "id": "7f8afcbf-edd6-4db7-9fdb-851e6be230c4",
+   "brand": "finance",
+   "intent": "new_enquiry",
+   "urgency": "high",
+   "message": "I need pre-approval this week, the auction is on Saturday. Deposit of $140,000 is ready.",
+   "triage": {
+    "why": [],
+    "also": [],
+    "brand": "finance",
+    "facts": [],
+    "reply": "Thanks for getting in touch. Your message is with our Finance team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "intent": "new_enquiry",
+    "matched": "",
+    "read_by": "rules",
+    "removed": [],
+    "urgency": "high",
+    "needs_person": false
+   },
+   "created_at": "2026-12-24T21:43:38.328419+08:00",
+   "consent_share": false,
+   "full_name": "Yuki Tanaka",
+   "email": "yuki.tanaka@example.com",
+   "phone": "+61491570313",
+   "on_hold": false
+  },
+  {
+   "id": "7119a8c0-e990-49ca-97d0-c25c910b9032",
+   "brand": "wealth",
+   "intent": "new_enquiry",
+   "urgency": "normal",
+   "message": "Looking to use my SMSF to buy an investment property, ideally with good capital growth.",
+   "triage": {
+    "why": [],
+    "also": [],
+    "brand": "wealth",
+    "facts": [],
+    "reply": "Thanks for getting in touch. Your message is with our Wealth team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "intent": "new_enquiry",
+    "matched": "",
+    "read_by": "rules",
+    "removed": [],
+    "urgency": "normal",
+    "needs_person": false
+   },
+   "created_at": "2026-12-24T21:43:38.317341+08:00",
+   "consent_share": true,
+   "full_name": "Sam Whitlock",
+   "email": "sam.whitlock@example.com",
+   "phone": "+61491570110",
+   "on_hold": false
+  },
+  {
+   "id": "e7d9d842-655c-48e5-9d28-b8114e14aeab",
+   "brand": null,
+   "intent": "new_enquiry",
+   "urgency": "normal",
+   "message": "Can someone call me please?",
+   "triage": {
+    "why": [
+     "the rules could not tell which business this is for"
+    ],
+    "also": [],
+    "brand": null,
+    "facts": [],
+    "reply": "Thanks for getting in touch. Your message is with our customer team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "intent": "new_enquiry",
+    "matched": "",
+    "read_by": "rules",
+    "removed": [],
+    "urgency": "normal",
+    "needs_person": true
+   },
+   "created_at": "2026-12-24T21:43:38.303180+08:00",
+   "consent_share": false,
+   "full_name": "Lena Ortiz",
+   "email": "lena.ortiz@example.com",
+   "phone": "+61491570159",
+   "on_hold": false
+  },
+  {
+   "id": "bd19721b-0da9-4334-ac30-696a797de464",
+   "brand": null,
+   "intent": "spam",
+   "urgency": "normal",
+   "message": "We can get your website to page one of Google with our SEO and backlinks package. Click here.",
+   "triage": {
+    "why": [],
+    "also": [],
+    "brand": null,
+    "facts": [],
+    "reply": "Thanks for getting in touch. Your message is with our customer team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "intent": "spam",
+    "matched": "",
+    "read_by": "rules",
+    "removed": [],
+    "urgency": "normal",
+    "needs_person": false
+   },
+   "created_at": "2026-12-24T21:43:38.295335+08:00",
+   "consent_share": false,
+   "full_name": "Rank Boosters",
+   "email": "sales@rankboosters.example",
+   "phone": null,
+   "on_hold": false
+  },
+  {
+   "id": "8e87185e-d637-426f-b315-624acc4d2e34",
+   "brand": "homes",
+   "intent": "complaint",
+   "urgency": "high",
+   "message": "This is the third time I've written. Nobody has called me about the slab on my build. Unacceptable.",
+   "triage": {
+    "why": [],
+    "also": [],
+    "brand": "homes",
+    "facts": [],
+    "reply": "Thank you for telling us, and I'm sorry this has been your experience. I've passed your message to a manager, who will read it and call you.",
+    "intent": "complaint",
+    "matched": "",
+    "read_by": "rules",
+    "removed": [],
+    "urgency": "high",
+    "needs_person": false
+   },
+   "created_at": "2026-12-24T21:43:38.274792+08:00",
+   "consent_share": false,
+   "full_name": "Greg Sallis",
+   "email": "greg.sallis@example.com",
+   "phone": "+61491570158",
+   "on_hold": false
+  },
+  {
+   "id": "97f6f5ad-5ea0-4428-8243-e56868a925eb",
+   "brand": null,
+   "intent": "new_enquiry",
+   "urgency": "normal",
+   "message": "My wife and I want to know what we could borrow for a first investment property.",
+   "triage": {
+    "why": [
+     "the rules could not tell which business this is for"
+    ],
+    "also": [],
+    "brand": null,
+    "facts": [],
+    "reply": "Thanks for getting in touch. Your message is with our customer team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "intent": "new_enquiry",
+    "matched": "same email, different name",
+    "read_by": "rules",
+    "removed": [],
+    "urgency": "normal",
+    "needs_person": true
+   },
+   "created_at": "2026-12-24T21:43:38.264814+08:00",
+   "consent_share": false,
+   "full_name": "Tom Raman",
+   "email": "priya.raman@example.com",
+   "phone": null,
+   "on_hold": true
+  },
+  {
+   "id": "d9c76dcc-dd86-4f26-9872-7e0414dcfa8e",
+   "brand": "homes",
+   "intent": "new_enquiry",
+   "urgency": "normal",
+   "message": "Following up on our new home. Do you have floor plans that suit a 12.5m wide block?",
+   "triage": {
+    "why": [],
+    "also": [],
+    "brand": "homes",
+    "facts": [],
+    "reply": "Thanks for getting in touch. Your message is with our Homes team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "intent": "new_enquiry",
+    "matched": "same email and phone, name fits",
+    "read_by": "rules",
+    "removed": [],
+    "urgency": "normal",
+    "needs_person": false
+   },
+   "created_at": "2026-12-24T21:43:38.248908+08:00",
+   "consent_share": true,
+   "full_name": "Hannah Doyle",
+   "email": "hannah.doyle@example.com",
+   "phone": "+61491570006",
+   "on_hold": false
+  },
+  {
+   "id": "773d9fd2-ece0-4d99-a220-b94bbc68cd07",
+   "brand": "finance",
+   "intent": "new_enquiry",
+   "urgency": "normal",
+   "message": "Our fixed rate ends in March and we want to refinance the mortgage. My TFN is [tax file number removed] if you need it. Please call after 4pm.",
+   "triage": {
+    "why": [],
+    "also": [],
+    "brand": "finance",
+    "facts": [],
+    "reply": "Thanks for getting in touch. Your message is with our Finance team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "intent": "new_enquiry",
+    "matched": "",
+    "read_by": "rules",
+    "removed": [
+     "tax file number"
+    ],
+    "urgency": "normal",
+    "needs_person": false
+   },
+   "created_at": "2026-12-24T21:43:38.237598+08:00",
+   "consent_share": true,
+   "full_name": "Priya Raman",
+   "email": "priya.raman@example.com",
+   "phone": "+61491570157",
+   "on_hold": false
+  },
+  {
+   "id": "8cdf257e-da6d-4444-9abe-a36d44f51c2c",
+   "brand": "wealth",
+   "intent": "new_enquiry",
+   "urgency": "normal",
+   "message": "I'm looking at buying an investment property in Queensland for the rental yield. I have about $90k in equity to use and would like to move in the next six months.",
+   "triage": {
+    "why": [],
+    "also": [],
+    "brand": "wealth",
+    "facts": [],
+    "reply": "Thanks for getting in touch. Your message is with our Wealth team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "intent": "new_enquiry",
+    "matched": "",
+    "read_by": "rules",
+    "removed": [],
+    "urgency": "normal",
+    "needs_person": false
+   },
+   "created_at": "2026-12-24T21:43:38.224551+08:00",
+   "consent_share": false,
+   "full_name": "Marcus Webb",
+   "email": "marcus.webb@example.com",
+   "phone": "+61491570156",
+   "on_hold": false
+  },
+  {
+   "id": "c65fd97b-336b-49ea-8627-0dc73e659b65",
+   "brand": "homes",
+   "intent": "new_enquiry",
+   "urgency": "normal",
+   "message": "Hi, we've just bought a block in Tarneit and want to build a four bedroom house. Budget is around $420k for the build. We will also need a construction loan, can you help with both?",
+   "triage": {
+    "why": [],
+    "also": [
+     "finance"
+    ],
+    "brand": "homes",
+    "facts": [],
+    "reply": "Thanks for getting in touch. Your message is with our Homes team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "intent": "new_enquiry",
+    "matched": "",
+    "read_by": "rules",
+    "removed": [],
+    "urgency": "normal",
+    "needs_person": false
+   },
+   "created_at": "2026-12-24T21:43:38.204848+08:00",
+   "consent_share": true,
+   "full_name": "Hannah Doyle",
+   "email": "hannah.doyle@example.com",
+   "phone": "+61491570006",
+   "on_hold": false
+  }
+ ],
+ "approvals": [
+  {
+   "id": "5df95dfe-1c40-43a4-9b17-9c75ddca3b10",
+   "kind": "send_reply",
+   "key": "c65fd97b-336b-49ea-8627-0dc73e659b65",
+   "brand": "homes",
+   "subject": {
+    "reply": "Thanks for getting in touch. Your message is with our Homes team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "enquiry_id": "c65fd97b-336b-49ea-8627-0dc73e659b65"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.204848+08:00",
+   "enquiry": {
+    "message": "Hi, we've just bought a block in Tarneit and want to build a four bedroom house. Budget is around $420k for the build. We will also need a construction loan, can you help with both?",
+    "brand": "homes",
+    "intent": "new_enquiry",
+    "urgency": "normal",
+    "full_name": "Hannah Doyle",
+    "email": "hannah.doyle@example.com"
+   }
+  },
+  {
+   "id": "2c40bd6c-448d-4f3f-9065-2b272eb7d756",
+   "kind": "share_with_brand",
+   "key": "c65fd97b-336b-49ea-8627-0dc73e659b65:finance",
+   "brand": "homes",
+   "subject": {
+    "to": "finance",
+    "enquiry_id": "c65fd97b-336b-49ea-8627-0dc73e659b65"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.204848+08:00",
+   "enquiry": {
+    "message": "Hi, we've just bought a block in Tarneit and want to build a four bedroom house. Budget is around $420k for the build. We will also need a construction loan, can you help with both?",
+    "brand": "homes",
+    "intent": "new_enquiry",
+    "urgency": "normal",
+    "full_name": "Hannah Doyle",
+    "email": "hannah.doyle@example.com"
+   }
+  },
+  {
+   "id": "eb53b7eb-4b69-4607-8faf-613d843518d9",
+   "kind": "send_reply",
+   "key": "8cdf257e-da6d-4444-9abe-a36d44f51c2c",
+   "brand": "wealth",
+   "subject": {
+    "reply": "Thanks for getting in touch. Your message is with our Wealth team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "enquiry_id": "8cdf257e-da6d-4444-9abe-a36d44f51c2c"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.224551+08:00",
+   "enquiry": {
+    "message": "I'm looking at buying an investment property in Queensland for the rental yield. I have about $90k in equity to use and would like to move in the next six months.",
+    "brand": "wealth",
+    "intent": "new_enquiry",
+    "urgency": "normal",
+    "full_name": "Marcus Webb",
+    "email": "marcus.webb@example.com"
+   }
+  },
+  {
+   "id": "25d919d3-52ce-4e57-a8e4-f2eae8a079be",
+   "kind": "send_reply",
+   "key": "773d9fd2-ece0-4d99-a220-b94bbc68cd07",
+   "brand": "finance",
+   "subject": {
+    "reply": "Thanks for getting in touch. Your message is with our Finance team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "enquiry_id": "773d9fd2-ece0-4d99-a220-b94bbc68cd07"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.237598+08:00",
+   "enquiry": {
+    "message": "Our fixed rate ends in March and we want to refinance the mortgage. My TFN is [tax file number removed] if you need it. Please call after 4pm.",
+    "brand": "finance",
+    "intent": "new_enquiry",
+    "urgency": "normal",
+    "full_name": "Priya Raman",
+    "email": "priya.raman@example.com"
+   }
+  },
+  {
+   "id": "0641ce99-2b1a-42a0-aa55-ceb1c1db7cbd",
+   "kind": "send_reply",
+   "key": "d9c76dcc-dd86-4f26-9872-7e0414dcfa8e",
+   "brand": "homes",
+   "subject": {
+    "reply": "Thanks for getting in touch. Your message is with our Homes team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "enquiry_id": "d9c76dcc-dd86-4f26-9872-7e0414dcfa8e"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.248908+08:00",
+   "enquiry": {
+    "message": "Following up on our new home. Do you have floor plans that suit a 12.5m wide block?",
+    "brand": "homes",
+    "intent": "new_enquiry",
+    "urgency": "normal",
+    "full_name": "Hannah Doyle",
+    "email": "hannah.doyle@example.com"
+   }
+  },
+  {
+   "id": "eecc3586-b1f8-41ba-a1ff-e46cf30e6fd3",
+   "kind": "merge_contacts",
+   "key": "c6a6296b-8277-4183-ae8a-1616a9741774:cf9088fc-b238-44db-aac3-c00b937eaf7a",
+   "brand": null,
+   "subject": {
+    "keep": "cf9088fc-b238-44db-aac3-c00b937eaf7a",
+    "other": "c6a6296b-8277-4183-ae8a-1616a9741774",
+    "reason": "same email, different name"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.264814+08:00",
+   "people": [
+    {
+     "full_name": "Priya Raman",
+     "email": "priya.raman@example.com",
+     "phone": "+61491570157",
+     "state": null,
+     "created_at": "2026-12-24T21:43:38.237598+08:00"
+    },
+    {
+     "full_name": "Tom Raman",
+     "email": "priya.raman@example.com",
+     "phone": null,
+     "state": null,
+     "created_at": "2026-12-24T21:43:38.264814+08:00"
+    }
+   ]
+  },
+  {
+   "id": "5fb19b78-b543-4250-b9ec-1588c0489d0e",
+   "kind": "check_triage",
+   "key": "97f6f5ad-5ea0-4428-8243-e56868a925eb",
+   "brand": null,
+   "subject": {
+    "why": [
+     "the rules could not tell which business this is for"
+    ],
+    "suggested": null,
+    "enquiry_id": "97f6f5ad-5ea0-4428-8243-e56868a925eb"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.264814+08:00",
+   "enquiry": {
+    "message": "My wife and I want to know what we could borrow for a first investment property.",
+    "brand": null,
+    "intent": "new_enquiry",
+    "urgency": "normal",
+    "full_name": "Tom Raman",
+    "email": "priya.raman@example.com"
+   }
+  },
+  {
+   "id": "d8f0db95-a548-4940-9b37-c53dd68b5d63",
+   "kind": "send_reply",
+   "key": "8e87185e-d637-426f-b315-624acc4d2e34",
+   "brand": "homes",
+   "subject": {
+    "reply": "Thank you for telling us, and I'm sorry this has been your experience. I've passed your message to a manager, who will read it and call you.",
+    "enquiry_id": "8e87185e-d637-426f-b315-624acc4d2e34"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.274792+08:00",
+   "enquiry": {
+    "message": "This is the third time I've written. Nobody has called me about the slab on my build. Unacceptable.",
+    "brand": "homes",
+    "intent": "complaint",
+    "urgency": "high",
+    "full_name": "Greg Sallis",
+    "email": "greg.sallis@example.com"
+   }
+  },
+  {
+   "id": "5ceafdfb-dcc9-43fe-917f-3d00589894d9",
+   "kind": "check_triage",
+   "key": "e7d9d842-655c-48e5-9d28-b8114e14aeab",
+   "brand": null,
+   "subject": {
+    "why": [
+     "the rules could not tell which business this is for"
+    ],
+    "suggested": null,
+    "enquiry_id": "e7d9d842-655c-48e5-9d28-b8114e14aeab"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.303180+08:00",
+   "enquiry": {
+    "message": "Can someone call me please?",
+    "brand": null,
+    "intent": "new_enquiry",
+    "urgency": "normal",
+    "full_name": "Lena Ortiz",
+    "email": "lena.ortiz@example.com"
+   }
+  },
+  {
+   "id": "dfa65aa1-a9b0-4a69-8f94-2ad3d7ba36ae",
+   "kind": "send_reply",
+   "key": "7119a8c0-e990-49ca-97d0-c25c910b9032",
+   "brand": "wealth",
+   "subject": {
+    "reply": "Thanks for getting in touch. Your message is with our Wealth team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "enquiry_id": "7119a8c0-e990-49ca-97d0-c25c910b9032"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.317341+08:00",
+   "enquiry": {
+    "message": "Looking to use my SMSF to buy an investment property, ideally with good capital growth.",
+    "brand": "wealth",
+    "intent": "new_enquiry",
+    "urgency": "normal",
+    "full_name": "Sam Whitlock",
+    "email": "sam.whitlock@example.com"
+   }
+  },
+  {
+   "id": "ca8c9033-2082-495e-bbc0-7e52a127e889",
+   "kind": "send_reply",
+   "key": "7f8afcbf-edd6-4db7-9fdb-851e6be230c4",
+   "brand": "finance",
+   "subject": {
+    "reply": "Thanks for getting in touch. Your message is with our Finance team, and a consultant will call you to talk it through. If there's a time that suits you, just reply here.",
+    "enquiry_id": "7f8afcbf-edd6-4db7-9fdb-851e6be230c4"
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.328419+08:00",
+   "enquiry": {
+    "message": "I need pre-approval this week, the auction is on Saturday. Deposit of $140,000 is ready.",
+    "brand": "finance",
+    "intent": "new_enquiry",
+    "urgency": "high",
+    "full_name": "Yuki Tanaka",
+    "email": "yuki.tanaka@example.com"
+   }
+  },
+  {
+   "id": "078a9789-4f00-4cc6-83c3-d5eeb199902d",
+   "kind": "create_invoice",
+   "key": "SW-1187",
+   "brand": "wealth",
+   "subject": {
+    "deal_ref": "SW-1187",
+    "fee_cents": 440000
+   },
+   "status": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "created_at": "2026-12-24T21:43:38.342940+08:00"
+  }
+ ],
+ "failures": [
+  {
+   "id": 32,
+   "kind": "monday.deal",
+   "key": "HD-2041",
+   "attempts": 1,
+   "last_error": "monday: HTTP 401",
+   "created_at": "2026-12-24T21:43:38.378689+08:00",
+   "finished_at": "2026-12-24T21:43:38.382043+08:00"
+  }
+ ],
+ "checks": [
+  {
+   "id": 1,
+   "started_at": "2026-12-24T21:43:38.360025+08:00",
+   "checked": 15,
+   "findings": [
+    {
+     "key": "8cdf257e-da6d-4444-9abe-a36d44f51c2c",
+     "kind": "monday.enquiry",
+     "fields": [],
+     "problem": "missing",
+     "sent_again": true
+    }
+   ]
+  }
+ ],
+ "reports": {
+  "reliability": {
+   "seeds": 30,
+   "webhooks": 6144,
+   "records": 4684,
+   "people": 3000,
+   "faults": {
+    "fail_before": 0.08,
+    "fail_after": 0.05,
+    "rate_limit": 0.05,
+    "repeated": 0.1,
+    "crash": 0.02
+   },
+   "ways": [
+    {
+     "name": "One flow, no retries",
+     "lost": 1557,
+     "duplicates": 175,
+     "wrong_status": 196,
+     "missing_contacts": 697,
+     "faults_hit": {
+      "reply lost (timeout)": 575,
+      "rate limited (429)": 680,
+      "process crash": 139,
+      "server error (503)": 1055
+     },
+     "per_seed": [
+      {
+       "lost": 56,
+       "duplicates": 5,
+       "wrong_status": 11,
+       "missing_contacts": 22
+      },
+      {
+       "lost": 52,
+       "duplicates": 6,
+       "wrong_status": 7,
+       "missing_contacts": 27
+      },
+      {
+       "lost": 47,
+       "duplicates": 9,
+       "wrong_status": 10,
+       "missing_contacts": 18
+      },
+      {
+       "lost": 54,
+       "duplicates": 6,
+       "wrong_status": 7,
+       "missing_contacts": 25
+      },
+      {
+       "lost": 50,
+       "duplicates": 5,
+       "wrong_status": 6,
+       "missing_contacts": 27
+      },
+      {
+       "lost": 52,
+       "duplicates": 3,
+       "wrong_status": 5,
+       "missing_contacts": 28
+      },
+      {
+       "lost": 57,
+       "duplicates": 6,
+       "wrong_status": 3,
+       "missing_contacts": 22
+      },
+      {
+       "lost": 57,
+       "duplicates": 4,
+       "wrong_status": 6,
+       "missing_contacts": 23
+      },
+      {
+       "lost": 43,
+       "duplicates": 4,
+       "wrong_status": 10,
+       "missing_contacts": 15
+      },
+      {
+       "lost": 62,
+       "duplicates": 4,
+       "wrong_status": 7,
+       "missing_contacts": 24
+      },
+      {
+       "lost": 51,
+       "duplicates": 7,
+       "wrong_status": 3,
+       "missing_contacts": 28
+      },
+      {
+       "lost": 54,
+       "duplicates": 9,
+       "wrong_status": 5,
+       "missing_contacts": 25
+      },
+      {
+       "lost": 47,
+       "duplicates": 4,
+       "wrong_status": 3,
+       "missing_contacts": 22
+      },
+      {
+       "lost": 45,
+       "duplicates": 9,
+       "wrong_status": 5,
+       "missing_contacts": 17
+      },
+      {
+       "lost": 58,
+       "duplicates": 8,
+       "wrong_status": 8,
+       "missing_contacts": 23
+      },
+      {
+       "lost": 50,
+       "duplicates": 7,
+       "wrong_status": 7,
+       "missing_contacts": 24
+      },
+      {
+       "lost": 66,
+       "duplicates": 6,
+       "wrong_status": 4,
+       "missing_contacts": 35
+      },
+      {
+       "lost": 43,
+       "duplicates": 3,
+       "wrong_status": 11,
+       "missing_contacts": 19
+      },
+      {
+       "lost": 51,
+       "duplicates": 3,
+       "wrong_status": 7,
+       "missing_contacts": 28
+      },
+      {
+       "lost": 39,
+       "duplicates": 2,
+       "wrong_status": 9,
+       "missing_contacts": 18
+      },
+      {
+       "lost": 66,
+       "duplicates": 5,
+       "wrong_status": 6,
+       "missing_contacts": 24
+      },
+      {
+       "lost": 55,
+       "duplicates": 7,
+       "wrong_status": 4,
+       "missing_contacts": 18
+      },
+      {
+       "lost": 54,
+       "duplicates": 4,
+       "wrong_status": 5,
+       "missing_contacts": 26
+      },
+      {
+       "lost": 60,
+       "duplicates": 9,
+       "wrong_status": 11,
+       "missing_contacts": 21
+      },
+      {
+       "lost": 44,
+       "duplicates": 5,
+       "wrong_status": 6,
+       "missing_contacts": 20
+      },
+      {
+       "lost": 49,
+       "duplicates": 7,
+       "wrong_status": 5,
+       "missing_contacts": 21
+      },
+      {
+       "lost": 56,
+       "duplicates": 5,
+       "wrong_status": 5,
+       "missing_contacts": 30
+      },
+      {
+       "lost": 45,
+       "duplicates": 9,
+       "wrong_status": 7,
+       "missing_contacts": 21
+      },
+      {
+       "lost": 47,
+       "duplicates": 7,
+       "wrong_status": 4,
+       "missing_contacts": 26
+      },
+      {
+       "lost": 47,
+       "duplicates": 7,
+       "wrong_status": 9,
+       "missing_contacts": 20
+      }
+     ]
+    },
+    {
+     "name": "One flow, 3 tries per step",
+     "lost": 121,
+     "duplicates": 607,
+     "wrong_status": 123,
+     "missing_contacts": 62,
+     "faults_hit": {
+      "reply lost (timeout)": 792,
+      "rate limited (429)": 920,
+      "process crash": 139,
+      "server error (503)": 1431
+     },
+     "per_seed": [
+      {
+       "lost": 3,
+       "duplicates": 24,
+       "wrong_status": 6,
+       "missing_contacts": 2
+      },
+      {
+       "lost": 4,
+       "duplicates": 18,
+       "wrong_status": 6,
+       "missing_contacts": 4
+      },
+      {
+       "lost": 3,
+       "duplicates": 17,
+       "wrong_status": 5,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 6,
+       "duplicates": 16,
+       "wrong_status": 6,
+       "missing_contacts": 2
+      },
+      {
+       "lost": 4,
+       "duplicates": 28,
+       "wrong_status": 3,
+       "missing_contacts": 2
+      },
+      {
+       "lost": 4,
+       "duplicates": 20,
+       "wrong_status": 2,
+       "missing_contacts": 3
+      },
+      {
+       "lost": 1,
+       "duplicates": 23,
+       "wrong_status": 4,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 3,
+       "duplicates": 22,
+       "wrong_status": 6,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 3,
+       "duplicates": 20,
+       "wrong_status": 6,
+       "missing_contacts": 3
+      },
+      {
+       "lost": 8,
+       "duplicates": 23,
+       "wrong_status": 3,
+       "missing_contacts": 3
+      },
+      {
+       "lost": 3,
+       "duplicates": 14,
+       "wrong_status": 1,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 2,
+       "duplicates": 26,
+       "wrong_status": 4,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 4,
+       "duplicates": 12,
+       "wrong_status": 2,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 6,
+       "duplicates": 26,
+       "wrong_status": 3,
+       "missing_contacts": 2
+      },
+      {
+       "lost": 3,
+       "duplicates": 27,
+       "wrong_status": 5,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 6,
+       "duplicates": 22,
+       "wrong_status": 6,
+       "missing_contacts": 3
+      },
+      {
+       "lost": 7,
+       "duplicates": 16,
+       "wrong_status": 2,
+       "missing_contacts": 3
+      },
+      {
+       "lost": 4,
+       "duplicates": 14,
+       "wrong_status": 7,
+       "missing_contacts": 2
+      },
+      {
+       "lost": 3,
+       "duplicates": 16,
+       "wrong_status": 5,
+       "missing_contacts": 3
+      },
+      {
+       "lost": 3,
+       "duplicates": 18,
+       "wrong_status": 5,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 5,
+       "duplicates": 26,
+       "wrong_status": 5,
+       "missing_contacts": 3
+      },
+      {
+       "lost": 3,
+       "duplicates": 17,
+       "wrong_status": 2,
+       "missing_contacts": 2
+      },
+      {
+       "lost": 5,
+       "duplicates": 14,
+       "wrong_status": 2,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 4,
+       "duplicates": 17,
+       "wrong_status": 6,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 2,
+       "duplicates": 17,
+       "wrong_status": 2,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 2,
+       "duplicates": 19,
+       "wrong_status": 4,
+       "missing_contacts": 1
+      },
+      {
+       "lost": 4,
+       "duplicates": 24,
+       "wrong_status": 2,
+       "missing_contacts": 3
+      },
+      {
+       "lost": 5,
+       "duplicates": 25,
+       "wrong_status": 3,
+       "missing_contacts": 2
+      },
+      {
+       "lost": 4,
+       "duplicates": 19,
+       "wrong_status": 1,
+       "missing_contacts": 3
+      },
+      {
+       "lost": 7,
+       "duplicates": 27,
+       "wrong_status": 9,
+       "missing_contacts": 5
+      }
+     ]
+    },
+    {
+     "name": "Groundwork",
+     "lost": 1,
+     "duplicates": 0,
+     "wrong_status": 0,
+     "missing_contacts": 0,
+     "dead_jobs": 1,
+     "reconcile_findings": 1,
+     "left_after_retry": 0,
+     "faults_hit": {
+      "process crash": 610,
+      "reply lost (timeout)": 725,
+      "rate limited (429)": 835,
+      "server error (503)": 1324
+     },
+     "per_seed": [
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 0,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 0,
+       "reconcile_findings": 0,
+       "left_after_retry": 0
+      },
+      {
+       "lost": 1,
+       "duplicates": 0,
+       "wrong_status": 0,
+       "missing_contacts": 0,
+       "dead_jobs": 1,
+       "reconcile_findings": 1,
+       "left_after_retry": 0
+      }
+     ]
+    }
+   ]
+  },
+  "triage": {
+   "file": "test.txt",
+   "model": "qwen2.5-coder:3b",
+   "ways": [
+    {
+     "name": "Rules alone",
+     "customers": 51,
+     "right_business": 23,
+     "wrong_business": 3,
+     "to_a_person": 25,
+     "intent_right": 43,
+     "messages": 62,
+     "complaints": 7,
+     "complaints_caught": 1,
+     "genuine": 58,
+     "genuine_binned_as_spam": 0,
+     "urgent": 11,
+     "urgent_caught": 5,
+     "calm": 51,
+     "calm_marked_urgent": 0
+    },
+    {
+     "name": "Model alone",
+     "customers": 51,
+     "right_business": 38,
+     "wrong_business": 13,
+     "to_a_person": 0,
+     "intent_right": 49,
+     "messages": 62,
+     "complaints": 7,
+     "complaints_caught": 5,
+     "genuine": 58,
+     "genuine_binned_as_spam": 0,
+     "urgent": 11,
+     "urgent_caught": 0,
+     "calm": 51,
+     "calm_marked_urgent": 0
+    },
+    {
+     "name": "Together",
+     "customers": 51,
+     "right_business": 16,
+     "wrong_business": 1,
+     "to_a_person": 34,
+     "intent_right": 49,
+     "messages": 62,
+     "complaints": 7,
+     "complaints_caught": 5,
+     "genuine": 58,
+     "genuine_binned_as_spam": 0,
+     "urgent": 11,
+     "urgent_caught": 9,
+     "calm": 51,
+     "calm_marked_urgent": 1
+    }
+   ],
+   "drafts_replaced": 8,
+   "median_seconds": 6.95
+  }
+ }
+}
