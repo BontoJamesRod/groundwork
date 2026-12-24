@@ -6,6 +6,8 @@ An enquiry comes in from the website. Groundwork works out which business it is 
 Finance), checks whether the person is already a customer, updates HubSpot and Monday, and drafts a reply. A
 person approves replies, referrals, merges and invoices on one page.
 
+**[Try the live demo](https://bontojamesrod.github.io/groundwork/)**: a recording with made-up customers, nothing to install.
+
 ![The Decisions page: each card shows a customer's message and what will happen if you approve](docs/decisions.png)
 
 Built with Python, FastAPI, Postgres, n8n, React and TypeScript, and a language model that can run locally.
